@@ -1,47 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Meta } from "./mock";
 
 type Props = {
     actualPatch: string;
 }
 
-export default function ActualMeta({ actualPatch }: Props) {
-    
-    const Meta = [{
-        character: 'Viego',
-        position: 'Junkge',
-        winRater: {
-            state: '+',
-            countWinrate: 2.8
-            },
-        statePatch: 'BUFF',
-        src: './mock/mock-sword.svg',
-        color: 'var(--color-green)'
-    },
-    {
-        character: 'Ahri',
-        position: 'Mid',
-        winRater: {
-            state: '+',
-            countWinrate: 1.4
-            },
-        statePatch: 'TREND',
-        src: './mock/mock-sparkles.svg',
-        color: 'var(--color-blue)'  
-    },
-    {
-        character: 'K`Sante',
-        position: 'Top',
-        winRater: {
-            state: '-',
-            countWinrate: 2.1
-            },
-        statePatch: 'NERF',
-        src: './mock/mock-shield.svg',
-        color: 'var(--color-red)'
-    }
-    ]
-
+export default function TopChangeMeta({ actualPatch }: Props) {
     return (
         <div className="bg-[#0A131C] h-[210px] border-b  border-t border-[#1B3440]">
             <div className="flex p-[40px_80px] gap-[32px]">

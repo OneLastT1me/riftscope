@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function Navigation() {
+export default function Header() {
     return(
         <header className="h-[76px] w-full">
             <div className="flex justify-between border-b border-[#1B3440] px-[clamp(24px,5.56vw,80px)] py-[19px]">

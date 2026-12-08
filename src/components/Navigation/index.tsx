@@ -1,5 +1,5 @@
-import Navigation from "./Navigation/page";
-import Content from "./Content/page";
+import Header from "./Header";
+import Content from "./Content";
 import { PlayerState } from "@/types";
 
 type Props = {
@@ -7,8 +7,7 @@ type Props = {
     actualPatch: string
 }
 
-export default function FirstSection({player, actualPatch}: Props) {
-
+export default function Navigation({player, actualPatch}: Props) {
     return (
         <section className="relative h-[760px] w-full overflow-hidden">
             <div
@@ -27,7 +26,7 @@ export default function FirstSection({player, actualPatch}: Props) {
                 "
             />
             <div className="relative z-10">
-                <Navigation />
+                <Header />
                 <Content
                     gameName={player.account[0].gameName}
                     tier={player.rankPosition.tier}

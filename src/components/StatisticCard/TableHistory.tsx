@@ -1,98 +1,24 @@
 "use client";
 
-import { capitalizeFirst } from "@/lib/helper";
-import { GameState } from "@/types"
 import Image from "next/image"
 import { useState } from "react"
+import { getTimeAgo } from "@/hooks/useTime";
+import { capitalizeFirst } from "@/lib/helper";
+import { GameState } from "@/types"
 
 type Props = {
-    wins: number,
-    KDA_Avarage: number,
-    csMin: number,
-    visionMin: number,
     games: GameState[]
 }
 
-export default function HistoryPage ({wins, KDA_Avarage, csMin, visionMin, games}:Props) {
+
+export function TableHistory ({games}: Props) {
     const [selectedMode, setSelectedMode] = useState('Solo/Duo');
     const [countGames, setCountGames] = useState(5)
     const countWinMatchs = games.slice(0, countGames).filter(match => match.win).length
-    const winRate = (( countWinMatchs / countGames ) * 100).toFixed(0)
-
-    function getTimeAgo(gameStartTimestamp: number, gameDuration: number) {
-        const gameEndTimestamp = gameStartTimestamp + gameDuration * 1000;
-        const diff = Date.now() - gameEndTimestamp;
-
-        const minutes = Math.floor(diff / 60000);
-        const hours = Math.floor(diff / 3600000);
-        const days = Math.floor(diff / 86400000);
-
-        const formatter = new Intl.RelativeTimeFormat("ru", {
-            numeric: "auto",
-        });
-
-        if (days >= 1) return formatter.format(-days, "day");
-        if (hours >= 1) return formatter.format(-hours, "hour");
-
-        return formatter.format(-minutes, "minute");
-    }
-
-    const PlayerState = [
-        {
-            count: wins + '%',
-            type: 'win rate',
-            url: './trophy.svg'
-        },
-        {
-             count: KDA_Avarage,
-            type: 'KDA',
-            url: './crosshair.svg'
-        },
-        {
-            count: csMin,
-            type: 'CS / min',
-            url: './coins.svg'
-        },
-        {
-            count: visionMin,
-            type: 'vision / Min',
-            url: './eye.svg'
-        },
-    ]
+    const winRate = (( countWinMatchs / countGames ) * 100).toFixed(0)  
 
     return(
-        <div className="bg-[#081018] p-[80px] min-h-[1163px]">
-            <div className="flex flex-col gap-[12px]">
-                <span className="font-roboto text-[10px] font-bold leading-none text-blue leading-none uppercase">— ПЕРСОНАЛЬНА АНАiТИКА</span>
-                <span className="font-inter text-[32px] font-normal text-white">Ваші цифри. Без шуму.</span>
-                <span className="font-inter text-[14px] font-bold  text-grey">Порівнюйте форму, знаходьте просідання та відстежуйте прогрес по кожній ключовій метриці.</span>
-            </div>
-            <div className="flex gap-[16px] mt-[12px]">
-                {PlayerState.map((state, index) => (
-                    <div key={index} className="w-[308px] h-[197px] rounded-[12px] border-[1px] p-[20px] border-[#1B3440] bg-[#0D1721]">
-                        <div className="flex h-[16px] justify-between">
-                            <span className="font-inter text-[12px] font-normal text-[#9CB0B3]">{state.type}</span>
-                            <Image
-                                src={state.url}
-                                alt={state.type}
-                                width={18}
-                                height={18}
-                                style={{ width: "18px", height: "18px" }}
-                            />
-                        </div>
-                        <div className="mt-[16px]">
-                            <span className="font-inter text-[28px] font-bold text-white leading-none tracking-[0.05em]">{state.count}</span>
-                        </div>
-                         <div className="mt-[16px] h-[44px] f-[260px]">
-                                {/* blcok % winrate for 10 day */}
-                        </div>
-                        <div  className="mt-[16px]">
-                            <span className="font-inter font-normal text-[10px] leading-none tracking-normal text-[#64787D]">проти попередніх 20 матчів</span>
-                        </div>
-                    </div>
-                ))}
-            </div>
-            <div className="rounded-[18px] border-[1px] border-dark-teal mt-[32px] p-[24px] bg-[#0D1721]">
+        <div className="rounded-[18px] border-[1px] border-dark-teal mt-[32px] p-[24px] bg-[#0D1721]">
                 <div className="flex justify-between">
                     <div>
                         <span className="font-inter font-normal text-[20px] text-white">Історія матчів</span>
@@ -215,6 +141,5 @@ export default function HistoryPage ({wins, KDA_Avarage, csMin, visionMin, games
                     </span>
                 </div>
             </div>
-        </div>
     )
 }
