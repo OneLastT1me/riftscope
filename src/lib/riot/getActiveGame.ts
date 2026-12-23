@@ -1,7 +1,6 @@
+import { Platform } from "@/types";
 import "server-only";
-
 import { RIOT_PLATFORM_URLS } from "./config";
-import type { Platform } from "./config";
 
 export async function getActiveGame(platform: Platform = "EUW1", puuid:  string[]) {
     const apiKey = process.env.RIOT_API_KEY

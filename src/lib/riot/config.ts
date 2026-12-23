@@ -13,10 +13,16 @@ export const RIOT_REGIONAL_URLS = {
 } as const;
 
 export const RIOT_TYPEGAME = {
-  SOLO_DUO: 'RANKED_SOLO_5x5',
-  FLEX: 'RANKED_FLEX_SR'
-}
+  SOLO_DUO: "RANKED_SOLO_5x5",
+  FLEX: "RANKED_FLEX_SR",
+} as const;
 
-export type Platform = keyof typeof RIOT_PLATFORM_URLS;
-export type RegionalRoute = keyof typeof RIOT_REGIONAL_URLS;
-export type TypeGame = keyof typeof RIOT_TYPEGAME
+export const RIOT_PLATFORM_TO_REGIONAL = {
+  EUW1: "EUROPE",
+  EUN1: "EUROPE",
+  NA1: "AMERICAS",
+  KR: "ASIA",
+} as const satisfies Record<
+  keyof typeof RIOT_PLATFORM_URLS,
+  keyof typeof RIOT_REGIONAL_URLS
+>

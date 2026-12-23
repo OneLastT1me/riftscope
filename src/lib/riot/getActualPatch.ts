@@ -1,3 +1,4 @@
+import "server-only";
 import { ChampionsResponse, PatchData } from "@/types";
 
 export async function getActualpatch ():Promise<PatchData> {

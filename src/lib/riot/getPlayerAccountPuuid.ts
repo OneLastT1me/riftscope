@@ -1,11 +1,8 @@
+import { RegionalRoute } from "@/types";
 import  "server-only"
+import { RIOT_REGIONAL_URLS } from "./config";
 
-import {
-  RIOT_REGIONAL_URLS,
-  type RegionalRoute,
-} from "./config";
-
-export default async function getPlayerAccount(region: RegionalRoute = "EUROPE", puuid: string | string[]) {
+export default async function getPlayerAccountPuuid(region: RegionalRoute = "EUROPE", puuid: string | string[]) {
     const puuids = Array.isArray(puuid) ? puuid : [puuid];
     const apiKey = process.env.RIOT_API_KEY
 

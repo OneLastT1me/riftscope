@@ -2,14 +2,12 @@
 
 import Image from "next/image"
 import { useState } from "react"
-import { getTimeAgo } from "@/hooks/useTime";
-import { capitalizeFirst } from "@/lib/helper";
+import { capitalizeFirst, formatTimeAgo } from "@/lib/helper";
 import { GameState } from "@/types"
 
 type Props = {
     games: GameState[]
 }
-
 
 export function TableHistory ({games}: Props) {
     const [selectedMode, setSelectedMode] = useState('Solo/Duo');
@@ -114,7 +112,7 @@ export function TableHistory ({games}: Props) {
                                 <span className="font-inter text-[10px] text-normal leading-none text-[#64787D]">Vision {game.visionScore}</span>
                             </div>
                             <div className="flex justify-between flex-1 min-w-[90px] w-[470px]">
-                                <span className="font-inter text-[10px] font-normal text-[#64787D]">{getTimeAgo(Number(game.gameStartTimestamp), game.gameDuration)}</span>
+                                <span className="font-inter text-[10px] font-normal text-[#64787D]">{formatTimeAgo (game.gameStartTimestamp, game.gameDuration)}</span>
                                 <span className="font-inter text-[10px] font-normal text-[#64787D] cursor-pointer">
                                     <Image
                                         src='./Vector.svg'

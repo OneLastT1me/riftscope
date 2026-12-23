@@ -1,23 +1,23 @@
 import { getChallengerPlayers } from "@/lib/riot/getChallengerPlayers"
-import getPlayerAccount from "@/lib/riot/getPlayerAccount"
 import Image from "next/image"
 import { getActiveGame } from "@/lib/riot/getActiveGame"
 import { formatGameTime } from "@/lib/helper"
 import { PatchData } from "@/types"
 import { ChallengersList } from "./ChellengersList"
+import getPlayerAccountPuuid from "@/lib/riot/getPlayerAccountPuuid"
 
 export async function LiveGame ({actualPatch, chimpions}: PatchData) {
     const allTopPlayers = await getChallengerPlayers('SOLO_DUO','EUW1')
-    const puuids = allTopPlayers.entries.map((player) => player.puuid).filter((puuid): puuid is string => Boolean(puuid));
+    const puuids = allTopPlayers.entries.map((player) => player.puuid).filter((puuid): puuid is string => Boolean(puuid))
     const liveGames = await getActiveGame('EUW1', puuids.slice(0,3))
     const championsMap = new Map(chimpions.map((champion) => [Number(champion.key),champion,]))
     const challengerPlayers = allTopPlayers.entries.slice(0, 5)
-    const account = await getPlayerAccount("EUROPE" , challengerPlayers.map((player) => player.puuid))
+    const account = await getPlayerAccountPuuid("EUROPE" , challengerPlayers.map((player) => player.puuid))
     const playerData = account.map(account => ({
             ...account,
             ...challengerPlayers.find(stat => stat.puuid === account.puuid)
-        }));
-
+        }))
+    
     return(
         <div className="bg-[#0A131C] p-[80px] min-h-[843px]">
             <div className="flex flex-col gap-[12px]">

@@ -1,20 +1,22 @@
 import "server-only";
 
 import {
-  RIOT_REGIONAL_URLS,
-  type RegionalRoute,
+    RIOT_PLATFORM_TO_REGIONAL,
+    RIOT_REGIONAL_URLS,
 } from "./config";
-import { GameState } from "@/types";
+import { GameState, Platform } from "@/types";
 
 type Match = {
     info: {
-        gameDuration: number;
+        gameCreation: string
+        gameDuration: number
         participants: GameState[]
         gameStartTimestamp: string
     };
 };
 
-export async function getPlayerStats(region: RegionalRoute = "EUROPE", puuid: string) {
+export async function getPlayerStats(region: Platform , puuid: string) {
+    const regionalRoute = RIOT_PLATFORM_TO_REGIONAL[region]
     const apiKey  = process.env.RIOT_API_KEY
 
     const params = new URLSearchParams({
@@ -32,7 +34,7 @@ export async function getPlayerStats(region: RegionalRoute = "EUROPE", puuid: st
     }
 
     //get all matches for last split in season
-    const matchesResponse = await fetch(`${RIOT_REGIONAL_URLS[region]}/lol/match/v5/matches/by-puuid/${puuid}/ids?${params}`,
+    const matchesResponse = await fetch(`${RIOT_REGIONAL_URLS[regionalRoute]}/lol/match/v5/matches/by-puuid/${puuid}/ids?${params}`,
         {
             headers: {
                 "X-Riot-Token": apiKey,
@@ -53,7 +55,7 @@ export async function getPlayerStats(region: RegionalRoute = "EUROPE", puuid: st
     //get state in all matches only player who we have puuid
     const matches: Match[] = await Promise.all(
         matchIds.map(async (matchId) => {
-            const response = await fetch(`${RIOT_REGIONAL_URLS[region]}/lol/match/v5/matches/${matchId}`, 
+            const response = await fetch(`${RIOT_REGIONAL_URLS[regionalRoute]}/lol/match/v5/matches/${matchId}`, 
                 {
                     headers: {
                         "X-Riot-Token": apiKey,
@@ -81,6 +83,7 @@ export async function getPlayerStats(region: RegionalRoute = "EUROPE", puuid: st
         return {
             ...participant,
             gameDuration: match.info.gameDuration,
+            gameCreation: match.info.gameCreation,
             gameStartTimestamp: match.info.gameStartTimestamp,
         }
             }).filter(participants => participants !== undefined)

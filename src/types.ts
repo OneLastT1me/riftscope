@@ -1,3 +1,10 @@
+import { RIOT_PLATFORM_URLS, RIOT_REGIONAL_URLS, RIOT_TYPEGAME } from "./lib/riot/config";
+
+export type Platform = keyof typeof RIOT_PLATFORM_URLS;
+
+export type RegionalRoute = keyof typeof RIOT_REGIONAL_URLS;
+
+export type TypeGame = keyof typeof RIOT_TYPEGAME;
 
 export interface ChallengerPlayer {
   summonerId: string;
@@ -22,7 +29,7 @@ export interface PlayerState{
     assists: number
     KDA_Avarage: number
     csMin: number
-    puuidTopPlayer: string
+    puuid: string
     account: {
         gameName: string
         puuid: string
@@ -32,6 +39,9 @@ export interface PlayerState{
         tier: string
         queue: string
         leaguePoints: number
+        losses: number
+        wins: number
+        rank: string
     }
     games: GameState[]
 }
@@ -48,11 +58,12 @@ export interface GameState{
     visionScore: number
     win: boolean
     gameDuration: number
+    gameCreation: number
     totalMinionsKilled: number
     neutralMinionsKilled: number
     goldEarned: number
     puuid: string
-    gameStartTimestamp: string
+    gameStartTimestamp: number
 }
 
 export interface ChampionStats {
@@ -129,4 +140,10 @@ export interface ChampionsResponse {
 export interface PatchData {
     actualPatch: string;
     chimpions: Champion[];
+}
+export interface SummonerInfo {
+    profileIconId: string
+    revisionDate: string
+    puuid: string
+    summonerLevel: string
 }

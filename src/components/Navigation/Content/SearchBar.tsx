@@ -1,4 +1,9 @@
+"use client";
+
+import { Platform } from "@/types";
 import Image from "next/image";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 type Props = {
     gameName: string,
@@ -7,6 +12,26 @@ type Props = {
 }
 
 export default function SearchBar ({gameName, tagLine, actualPatch}:Props){
+    const router = useRouter();
+    const [riotId, setRiotId] = useState(`${gameName}#${tagLine}`);
+    const [platform, setPlatform] = useState<Platform>("EUW1");
+    const [loading, setLoading] = useState(false);
+
+      const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        const [gameName, tagLine] = riotId.split("#");
+
+        if (!gameName || !tagLine) return;
+
+        try{
+            router.push(`/summoner/${platform}/${encodeURIComponent(`${gameName}~${tagLine}`)}`);
+        } catch (error) {
+            throw new Error(`${error}`);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return(
         <div className="w-[clamp(500px,50vw,720px)] h-[368px]">
@@ -21,7 +46,9 @@ export default function SearchBar ({gameName, tagLine, actualPatch}:Props){
                 <span className="font-normal leading-[102%] text-[58px] text-blue">Перемагай точніше.<br /></span>
                 <span className="mt-[26px] inline-block text-min-body text-[16px] !leading-[165%]">RiftScope перетворює кожен матч на зрозумілий план дій: актуальна мета,<br /> персональні KPI, білди та рішення, що реально впливають на результат.</span>
             </div>
-            <form className="mt-[24px] flex justify-between h-[60px] w-full max-w-[650px] items-center gap-[12px] rounded-[12px] border  border border-dark-teal pr-[8px] pl-[18px]">
+            <form 
+                onSubmit={handleSubmit}
+                className="mt-[24px] flex justify-between h-[60px] w-full max-w-[650px] items-center gap-[12px] rounded-[12px] border  border border-dark-teal pr-[8px] pl-[18px]">
                 <Image
                     src="/Search.svg"
                     alt="IconSearch"
@@ -30,20 +57,22 @@ export default function SearchBar ({gameName, tagLine, actualPatch}:Props){
                     style={{ width: "19px", height: "19px" }}
                 />
                 <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="font-roboto text-[8px] uppercase leading-[10px] text-[#687983]">
-                        Riot ID
-                    </span>
-                    <span className="font-roboto text-[16px] leading-[20px] text-white">
-                        {gameName}#{tagLine}
-                    </span>
+                    <input
+                        type="text"
+                        value={riotId}
+                        onChange={(e) => setRiotId(e.target.value)}
+                        placeholder="GameName#EUW"
+                        className="w-full bg-transparent font-roboto text-[16px] leading-[20px] text-white outline-none"
+                    />
                 </div>
                 <select
-                    defaultValue="EUW"
                     className="cursor-pointer appearance-none bg-transparent font-roboto text-[12px] font-bold text-[#e6b94d] outline-none"
+                    value={platform}
+                    onChange={(e) => setPlatform(e.target.value as Platform)}
                 >
-                <option value="EUW">EUW</option>
-                    <option value="EUNE">EUNE</option>
-                    <option value="NA">NA</option>
+                    <option value="EUW1">EUW</option>
+                    <option value="EUN1">EUNE</option>
+                    <option value="NA1">NA</option>
                     <option value="KR">KR</option>
                 </select>
                 <button type="submit" className=" flex justify-center h-[44px] shrink-0 items-center gap-[10px] rounded-[13px] bg-blue px-[17px] text-[13px] font-bold text-[#060B10]">

@@ -1,13 +1,6 @@
-
+import { TypeGame, Platform, Challenger } from "@/types";
 import "server-only";
-
-import {
-  RIOT_PLATFORM_URLS,
-  RIOT_TYPEGAME,
-  TypeGame,
-  type Platform,
-} from "./config";
-import { Challenger } from "@/types";
+import { RIOT_PLATFORM_URLS, RIOT_TYPEGAME } from "./config";
 
 export async function getChallengerPlayers(typeGame: TypeGame = "SOLO_DUO", platform: Platform = "EUW1"): Promise<Challenger> {
   const apiKey = process.env.RIOT_API_KEY;
