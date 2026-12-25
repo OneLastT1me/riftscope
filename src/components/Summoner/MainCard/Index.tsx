@@ -36,7 +36,7 @@ export function MainCard({gameName, tagLine, mainChempion, region, summoner, act
                     rgba(8, 16, 24, 0.65) 50%,
                     rgba(8, 16, 24, 0.15) 100%
                 ),
-                url(https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${mainChempion.name}_0.jpg)
+                url(https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${mainChempion.name.replace(/[^a-zA-Z]/g,"").toLowerCase().replace(/^./, char => char.toUpperCase())}_0.jpg)
                 
                 `,
                 backgroundPosition: "center, right 40%",

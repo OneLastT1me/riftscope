@@ -27,7 +27,7 @@ export function ProfileInfo ({summoner, actualPatch, gameName, tagLine,  region,
                         title={"ProfileIMg"}
                         width={104}
                         height={104}
-                        className="rounded-full border-4 border-[#DAB867] object-cover"
+                        className="rounded-full border-3 border-yellow object-cover"
                     />
                     <div className="relative z-10 -mt-5 flex w-[65px] h-[28px] rounded-[6px] border-1 border-[#DAB867] items-center justify-center text-mono text-[13px] text-[#DAB867] text-semibold bg-[#081018]">
                         {summoner.summonerLevel}

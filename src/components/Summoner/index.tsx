@@ -2,11 +2,14 @@ import { searchPlayer } from "@/app/api/searchPlayer";
 import { getChampionsMap } from "@/lib/helper";
 import { getActualpatch } from "@/lib/riot/getActualPatch";
 import { getMasteryChempions } from "@/lib/riot/getMasteryChempions";
-import { GameState, Platform } from "@/types";
+
 import { MainCard } from "./MainCard/Index";
 import { getPlayerStats } from "@/lib/riot/getPlayerStats";
 import { getSummonerInfo } from "@/lib/riot/getSummonerInformatiom";
 import getPlayerData from "@/app/api/getBestPlayerData";
+import { Platform } from "@/types";
+import { Mastery } from "./Mastery";
+
 
 type Props = {
   region: Platform;
@@ -33,7 +36,7 @@ export async function SummonerPage({ region, riotId }: Props) {
     const summoner = await getSummonerInfo(region, account.puuid)
     const matches = await getPlayerStats(region, account.puuid)
     const data = await getPlayerData('SOLO_DUO', region, account.puuid)
-
+    console.log(mastery)
     // count role pick ( Top,  Jungle, Mid, Bottom, Utilllity(supp))
     const roleCount = matches.reduce<Record<string, number>>((acc, match) => {
         const role = match.teamPosition;
@@ -64,7 +67,9 @@ export async function SummonerPage({ region, riotId }: Props) {
                     tier: data.rankPosition.tier,
                     leaguePoints: data.rankPosition.leaguePoints,
                     rank: data.rankPosition.rank
-                }}                />
+                }}
+            />
+            <Mastery chempions={mastery.slice(0,3)} actualPatch={patch.actualPatch}/>
         </div>
     )
 }
